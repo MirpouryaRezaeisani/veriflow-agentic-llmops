@@ -1,0 +1,18 @@
+seed: 42
+model:
+  base_model_id: "Qwen/Qwen2.5-1.5B-Instruct"
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+training:
+  rft_pool_size: 160
+  eval_size: 100
+  epochs: 3
+  batch_size: 8
+  lr: 2.0e-4
+  max_seq_len: 320
+
+router:
+  entropy_escalation_threshold: 0.35

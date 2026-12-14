@@ -1,0 +1,19 @@
+services:
+  veriflow-agent-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: veriflow-agentic-api
+    ports:
+      - "8000:8000"
+    environment:
+      - VERIFLOW_CONFIG_PATH=configs/llmops_router.yaml
+      - VERIFLOW_ADAPTER_DIR=checkpoints/veriflow_lora_adapter
+      - VERIFLOW_DB_PATH=/data/veriflow_telemetry.db
+      - VERIFLOW_MOCK_LLM=false
+    volumes:
+      - veriflow_telemetry_data:/data
+    restart: unless-stopped
+
+volumes:
+  veriflow_telemetry_data:

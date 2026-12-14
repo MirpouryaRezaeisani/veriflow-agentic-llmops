@@ -1,0 +1,153 @@
+{
+  "rft_verified_count": 77,
+  "rft_pool_size": 160,
+  "entropy_error_auroc": {
+    "direct_cot_auroc": 0.7765,
+    "rft_lora_sandbox_auroc": 0.8637
+  },
+  "ablation_rows": [
+    {
+      "System_Variant": "Base Zero-Shot (Direct CoT)",
+      "Accuracy (%)": 31.0,
+      "95% Bootstrap CI": "[22.0, 40.0]",
+      "Code_Exec_Valid (%)": 0.0,
+      "Mean_Token_Entropy": 0.5908,
+      "Avg_Tokens": 78.2,
+      "P50_Latency (ms)": 510.2,
+      "P95_Latency (ms)": 525.4
+    },
+    {
+      "System_Variant": "Base Zero-Shot + AST Sandbox",
+      "Accuracy (%)": 43.0,
+      "95% Bootstrap CI": "[33.0, 53.0]",
+      "Code_Exec_Valid (%)": 56.0,
+      "Mean_Token_Entropy": 0.5049,
+      "Avg_Tokens": 128.7,
+      "P50_Latency (ms)": 513.3,
+      "P95_Latency (ms)": 521.8
+    },
+    {
+      "System_Variant": "RFT-LoRA + AST Sandbox",
+      "Accuracy (%)": 58.0,
+      "95% Bootstrap CI": "[48.0, 67.0]",
+      "Code_Exec_Valid (%)": 69.0,
+      "Mean_Token_Entropy": 0.1882,
+      "Avg_Tokens": 128.8,
+      "P50_Latency (ms)": 786.7,
+      "P95_Latency (ms)": 808.0
+    },
+    {
+      "System_Variant": "RFT-LoRA + Sandbox + Self-Repair",
+      "Accuracy (%)": 59.0,
+      "95% Bootstrap CI": "[49.0, 68.0]",
+      "Code_Exec_Valid (%)": 71.0,
+      "Mean_Token_Entropy": 0.1882,
+      "Avg_Tokens": 178.3,
+      "P50_Latency (ms)": 793.6,
+      "P95_Latency (ms)": 1622.7
+    }
+  ],
+  "mcnemar_tests": {
+    "DirectCoT_vs_BaseSandbox": {
+      "a_only": 13,
+      "b_only": 25,
+      "discordant": 38,
+      "p_value": 0.072951,
+      "significant_0_05": false
+    },
+    "BaseSandbox_vs_RFT_LoRA": {
+      "a_only": 5,
+      "b_only": 20,
+      "discordant": 25,
+      "p_value": 0.004077,
+      "significant_0_05": true
+    },
+    "RFT_LoRA_vs_SelfRepair": {
+      "a_only": 0,
+      "b_only": 1,
+      "discordant": 1,
+      "p_value": 1.0,
+      "significant_0_05": false
+    }
+  },
+  "selective_risk_coverage": [
+    {
+      "Coverage (%)": 50.0,
+      "Entropy_Cutoff": 0.1572,
+      "Selective_Accuracy (%)": 84.0,
+      "Escalated_to_Human_or_Frontier (%)": 50.0
+    },
+    {
+      "Coverage (%)": 60.0,
+      "Entropy_Cutoff": 0.1862,
+      "Selective_Accuracy (%)": 81.67,
+      "Escalated_to_Human_or_Frontier (%)": 40.0
+    },
+    {
+      "Coverage (%)": 70.0,
+      "Entropy_Cutoff": 0.2188,
+      "Selective_Accuracy (%)": 77.14,
+      "Escalated_to_Human_or_Frontier (%)": 30.0
+    },
+    {
+      "Coverage (%)": 80.0,
+      "Entropy_Cutoff": 0.2542,
+      "Selective_Accuracy (%)": 71.25,
+      "Escalated_to_Human_or_Frontier (%)": 20.0
+    },
+    {
+      "Coverage (%)": 90.0,
+      "Entropy_Cutoff": 0.3045,
+      "Selective_Accuracy (%)": 64.44,
+      "Escalated_to_Human_or_Frontier (%)": 10.0
+    },
+    {
+      "Coverage (%)": 100.0,
+      "Entropy_Cutoff": 0.5808,
+      "Selective_Accuracy (%)": 58.0,
+      "Escalated_to_Human_or_Frontier (%)": 0.0
+    }
+  ],
+  "cascade_routing_table": [
+    {
+      "Routing_Policy": "Always RFT-LoRA Sandbox",
+      "Escalation_Rate (%)": 100.0,
+      "Accuracy (%)": 58.0,
+      "Avg_Tokens": 128.8,
+      "P50_Latency (ms)": 786.7,
+      "P95_Latency (ms)": 808.0
+    },
+    {
+      "Routing_Policy": "Cascade (tau=0.36)",
+      "Escalation_Rate (%)": 75.0,
+      "Accuracy (%)": 57.0,
+      "Avg_Tokens": 176.7,
+      "P50_Latency (ms)": 1281.1,
+      "P95_Latency (ms)": 1311.8
+    },
+    {
+      "Routing_Policy": "Cascade (tau=0.51)",
+      "Escalation_Rate (%)": 50.0,
+      "Accuracy (%)": 51.0,
+      "Avg_Tokens": 144.9,
+      "P50_Latency (ms)": 1260.3,
+      "P95_Latency (ms)": 1311.8
+    },
+    {
+      "Routing_Policy": "Cascade (tau=0.73)",
+      "Escalation_Rate (%)": 25.0,
+      "Accuracy (%)": 40.0,
+      "Avg_Tokens": 112.7,
+      "P50_Latency (ms)": 510.2,
+      "P95_Latency (ms)": 1311.8
+    },
+    {
+      "Routing_Policy": "Always Fast Direct CoT",
+      "Escalation_Rate (%)": 0.0,
+      "Accuracy (%)": 31.0,
+      "Avg_Tokens": 78.2,
+      "P50_Latency (ms)": 510.2,
+      "P95_Latency (ms)": 525.4
+    }
+  ]
+}
